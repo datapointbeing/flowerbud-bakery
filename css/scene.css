@@ -1,0 +1,118 @@
+
+:root {
+  --page-whalmost: #FDFCFB;
+  --reg-blalmost: #212125;
+  --accent-denine: #d9d9e3;
+  --accent-aynine: #a9a9bf;
+  --accent-winkle: #71719C;
+  --accent-noncommittal-winkle: #F2F1F8;
+
+  --tiny-shadow: 0 2px 2px -4px rgba(0.3, 0, 0.8, 0.2), 0 2px 2px 0 rgba(0.3, 0, 0.8, 0.14), 0 1px 5px 0 rgba(0.3, 0, 0.8, 0.12);
+  --droppy-shadow: drop-shadow(2px 2px 1px rgba(0.3, 0, 0.8, 0.05));
+}
+
+body {
+  font-family: Inter, sans-serif;
+
+  color: var(--reg-blalmost);
+
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+
+  align-items: center;
+
+  margin: 0;
+
+  background: linear-gradient(#0c064163, #656ecf21), url('../scenes/I/background.png');
+  background-size: cover;
+  background-position: center;
+
+  overflow: hidden;
+}
+
+video, canvas {
+  width: 800px;
+  aspect-ratio: 1;
+  padding: 0;
+  margin: 0;
+
+  user-select: none;
+  max-width: 100%;
+}
+
+#scene_wrap {
+  width: 800px;
+  max-width: 90%;
+  aspect-ratio: 1;
+  transition: width 2s ease-in-out 3s, height 2s ease-in-out 3s, aspect-ratio 2s ease-in-out 3s;
+
+  flex-basis: 800px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+
+  &.dream {
+    aspect-ratio: 16/9;
+    width: 1600px;
+  }
+}
+
+@media screen and (max-height: 1200px) {
+  #scene_wrap {
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  menu {
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-aspect-ratio: 0.8) {
+  #scene_wrap {
+    max-width: 100%;
+  }
+}
+
+
+@media screen and (min-aspect-ratio: 1.5) and (max-height:950px) {
+  #scene_wrap {
+    max-width: 42%;
+  }
+}
+
+menu {
+  width: 700px;
+  max-width: 90%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  margin: 2em;
+  gap: 1em;
+
+  & > * {
+    font-size: 2em;
+    text-align: center;
+  }
+}
+
+video {
+  display: none;
+}
+
+#scene_canvas {
+  pointer-events: none;
+
+  &.disc_hovered {
+    pointer-events: all;
+    cursor: pointer;
+  }
+
+  box-shadow: 5px 5px 10px #19191f63;
+}
+

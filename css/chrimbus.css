@@ -1,0 +1,231 @@
+
+:root {
+  --page-whalmost: #FDFCFB;
+  --reg-blalmost: #212125;
+  --accent-denine: #d9d9e3;
+  --accent-aynine: #a9a9bf;
+  --accent-winkle: #71719C;
+  --accent-noncommittal-winkle: #F2F1F8;
+
+  --tiny-shadow: 0 2px 2px -4px rgba(0.3, 0, 0.8, 0.2), 0 2px 2px 0 rgba(0.3, 0, 0.8, 0.14), 0 1px 5px 0 rgba(0.3, 0, 0.8, 0.12);
+  --droppy-shadow: drop-shadow(2px 2px 1px rgba(0.3, 0, 0.8, 0.05));
+}
+
+html {
+  overflow: hidden;
+}
+
+body {
+  font-family: Inter, sans-serif;
+
+  color: var(--reg-blalmost);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+
+  height: 100vh;
+
+
+  margin: 0;
+
+  background-color: #d7e3f4;
+
+  overflow: hidden;
+}
+
+#bakery_outer {
+  position: relative;
+
+  width: 700px;
+  max-width: 90%;
+  min-height: 500px;
+  max-height: 70vh;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+
+  
+  & > svg {
+      z-index: 1;
+  }
+}
+
+.advent_door { 
+  cursor: not-allowed;
+  position: relative;
+
+  transform-box: fill-box;
+
+  & .doorway_anim {
+    display: none;
+  }
+
+  & .door_mural {
+    display: none;
+  }
+
+  & > g.doorcover {
+    pointer-events: none;
+    fill:#103522;
+    stroke-width:0.592852;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    transform-box: fill-box;
+    transform-origin: right;
+    
+    transition: all 0.3s ease-out;
+  }
+
+  &.unlocked.seen {
+    cursor: pointer;
+
+    & tspan {
+      fill:#5fd38d;
+    }
+
+    & > g.doorcover {
+      fill:#b3ff80;
+    }
+
+    & .doorway_anim {
+      display: block;
+      filter: url(#inset-shadow);
+    }
+
+    & .doorway {
+      display: none;
+    }
+
+    &:hover > g.doorcover {
+      transform: rotate3d(0, 1, 0, 60deg);
+      filter: drop-shadow(-10px 1px 3px #00000059);
+    }
+  }
+
+
+  &.unlocked.seen.solved {
+    & .door_mural {
+      display: block;
+    }
+
+    & tspan {
+      display: none;
+    }
+  }
+
+  &.unlocked:not(.seen) {
+    cursor: pointer;
+
+    & .doorcover path {
+      fill: #ffdd55;
+    }
+
+    & .doorway {
+      animation: new-glow 2s ease-in-out infinite alternate;
+    }
+
+    & tspan {
+      fill: #aa4400;
+    }
+
+    &:hover > g.doorcover {
+      transform: rotate3d(0, 1, 0, 30deg);
+      filter: drop-shadow(-10px 1px 3px #ffffff59);
+    }
+  }
+
+  & tspan {
+    user-select: none;
+    font-style:normal;
+    font-variant:normal;
+    font-weight:500;
+    font-stretch:normal;
+    font-family:'Frank Ruehl CLM';
+    text-anchor: middle;
+    text-align: center;
+    font-size:11.2889px;
+    -inkscape-font-specification:'Frank Ruehl CLM Medium';
+    letter-spacing:-0.727604px;
+    fill:#092212;
+    stroke-width:1.1;
+  }
+
+  perspective: 800px;
+
+}
+
+
+@keyframes new-glow {
+  from {
+    fill: white;
+    filter: drop-shadow(-3px 2px 2px #fff1bb);
+  }
+  to {
+    fill: #fff4c6;
+    filter: drop-shadow(-3px 0px 8px #ffd220);
+  }
+}
+
+
+#sky_lower {
+  flex: 1;
+  background: linear-gradient(#0d5381, #65bfcf);
+  /*background: linear-gradient(#0c0641, #656dcf);*/
+  position: relative;
+}
+
+#sky_upper {
+  flex: 1;
+  background-color: #0d5381;
+  /*background-color: #0c0641;*/
+  min-height: 9rem;
+}
+
+#snowhills {
+  position: absolute;
+  display: flex;
+
+  flex-direction: column;
+  justify-content: end;
+
+  background: url("/img/snowfield.png");
+  background-repeat: repeat-x;
+  width: 100%;
+  height: 200px;
+  bottom: 0px;
+
+  &::after {
+    content: "";
+    display: block;
+    height: 100px;
+    background-color: #d7e3f4;
+  }
+}
+
+#snowfield {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: stretch;
+
+  overflow: hidden;
+
+  flex: 1;
+}
+
+#steam {
+  position: absolute;
+  width: 700px;
+  max-width: 90%;
+
+  bottom: 0;
+
+  transform: scale(2.15) translate(-1.5%, -48%);
+  pointer-events: none;
+  user-select: none;
+
+  box-sizing: content-box;
+}

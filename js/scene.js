@@ -40,7 +40,7 @@ newRenderLoop(mainLoopData);
 
 document.getElementById("gif_button").onclick = async () => {
   try {
-    await navigator.clipboard.writeText(`${window.location.origin}/scenes/${window.viewingScene}/scene.gif`);
+    await navigator.clipboard.writeText(`${new URL('./', window.location.href).href}/scenes/${window.viewingScene}/scene.gif`);
     alert('Copied GIF link to clipboard.');
   } catch (err) {
     alert('Sorry! Failed to copy.');

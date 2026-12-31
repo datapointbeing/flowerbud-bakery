@@ -1,21 +1,33 @@
 
 :root {
-  --page-whalmost: #FDFCFB;
-  --reg-blalmost: #212125;
-  --accent-denine: #d9d9e3;
-  --accent-aynine: #a9a9bf;
-  --accent-winkle: #71719C;
-  --accent-noncommittal-winkle: #F2F1F8;
-
-  --tiny-shadow: 0 2px 2px -4px rgba(0.3, 0, 0.8, 0.2), 0 2px 2px 0 rgba(0.3, 0, 0.8, 0.14), 0 1px 5px 0 rgba(0.3, 0, 0.8, 0.12);
-  --droppy-shadow: drop-shadow(2px 2px 1px rgba(0.3, 0, 0.8, 0.05));
+  --scene-gradient: linear-gradient(#0b025c75, #658fcf73);
+  --scene-background: url('');
 }
 
+
+
+::view-transition-old(root) {
+  transform-origin: var(--transition-origin);
+  animation: 3s ease-out both slide-out;
+}
+
+::view-transition-new(root) {
+  transform-origin: var(--transition-origin);
+  transform-box: content-box;
+  animation: 3s ease-out both slide-in;
+}
+
+@keyframes slide-out {
+  80% { transform: scale(8); }
+  to { transform: scale(20); }
+}
+@keyframes slide-in {
+  from { transform: scale(0.1); }
+}
+
+
+
 body {
-  font-family: Inter, sans-serif;
-
-  color: var(--reg-blalmost);
-
   height: 100vh;
 
   display: flex;
@@ -26,11 +38,53 @@ body {
 
   margin: 0;
 
-  background: linear-gradient(#0c064163, #656ecf21), url('../scenes/I/background.png');
+  background: var(--scene-gradient), var(--scene-background);
   background-size: cover;
   background-position: center;
 
   overflow: hidden;
+
+  transition: backdrop-filter 1s ease-in-out;
+
+  &.dream {
+    backdrop-filter: brightness(0.3) contrast(1.3);
+  }
+
+  &.first_time_dream {
+    transition: backdrop-filter 2s ease 3s;
+  }
+
+}
+
+#prop_bakery {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  & > svg {
+    width: 100%;
+    transform: scale(30) var(--transition-origin);
+    @starting-style {
+      transform: scale(3) var(--transition-origin);
+    }
+
+    transition: transform 3s ease 1s;
+  }
+
+  &.within {
+    pointer-events: none;
+
+    & > svg {
+      transition: none;
+      transform: scale(3) var(--transition-origin);
+      opacity: 0;
+    }
+  }
 }
 
 video, canvas {
@@ -47,7 +101,10 @@ video, canvas {
   width: 800px;
   max-width: 90%;
   aspect-ratio: 1;
-  transition: width 2s ease-in-out 3s, height 2s ease-in-out 3s, aspect-ratio 2s ease-in-out 3s;
+
+  .first_time_dream & {
+    transition: max-width 2s ease-in-out 3s, width 2s ease-in-out 3s, height 2s ease-in-out 3s, aspect-ratio 2s ease-in-out 3s;
+  }
 
   flex-basis: 800px;
 
@@ -55,15 +112,92 @@ video, canvas {
   flex-direction: column;
   justify-content: end;
 
-  &.dream {
+  position: relative;
+
+  .dream & {
     aspect-ratio: 16/9;
-    width: 1600px;
+    width: 1200px;
+    max-width: 100%;
+  }
+
+  body.awaiting_start & {
+    pointer-events: none;
+
+    &::before {
+      position: absolute;
+      width: 100%;
+      aspect-ratio: 1;
+      background-color: #1b1b1b77;
+      backdrop-filter: blur(5px);
+      content: "Click or press SPACE to play.";
+      box-shadow: inset 0 0 50px rgb(0, 0, 0);
+      color: white;
+      display: block;
+
+      font-family: Rodin, sans-serif;
+      font-weight: 800;
+
+
+      font-size: 2.5em;
+
+      padding: calc(50% - 0.5em) 0.5em 0.5em 0.5em;
+      text-align: center;
+      box-sizing: border-box;
+
+      pointer-events: none;
+    }
+  }
+
+  body.ready_to_start & {
+
+    &::before {
+      pointer-events: auto;
+      cursor: pointer;
+    }
   }
 }
 
+.found_disc {
+  position: absolute;
+  pointer-events: none;
+
+  z-index: 10;
+
+  transform: translate(-50%, -50%);
+
+  max-width: 90%;
+  aspect-ratio: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  width: 800px;
+
+  filter: drop-shadow(5px 5px 10px #19191f63);
+
+  & > img {
+    max-width: 100%;
+  }
+
+  &.collected {
+    opacity: 0;
+  }
+
+  transition: opacity 1s ease 4s;
+}
+
 @media screen and (max-height: 1200px) {
-  #scene_wrap {
+  #scene_wrap:not(.dream *) {
     max-width: 50%;
+  }
+
+  .found_disc {
+    max-width: 50vw;
   }
 }
 
@@ -74,20 +208,28 @@ video, canvas {
 }
 
 @media screen and (max-aspect-ratio: 0.8) {
-  #scene_wrap {
+  #scene_wrap:not(.dream *) {
     max-width: 100%;
+  }
+
+  .found_disc {
+    max-width: 100vw;
   }
 }
 
 
 @media screen and (min-aspect-ratio: 1.5) and (max-height:950px) {
-  #scene_wrap {
+  #scene_wrap:not(.dream *) {
     max-width: 42%;
+  }
+
+  .found_disc {
+    max-width: 42vw;
   }
 }
 
-menu {
-  width: 700px;
+#scene_menu {
+  width: 1000px;
   max-width: 90%;
   display: flex;
   justify-content: space-between;
@@ -96,23 +238,196 @@ menu {
   gap: 1em;
 
   & > * {
-    font-size: 2em;
-    text-align: center;
+    flex: 1;
+    display: flex;
+    justify-content: center;
   }
 }
 
-video {
-  display: none;
+.background_video {
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+  top: 99.7%;
+  left: 99.7%;
+
+  width: 0.1%;
+  height: 0.1%;
+
+  body:has(.check_for_keep_on_screen:playing) &.keep_on_screen_scene_video {
+    visibility: visible;
+    opacity: 0.01;
+  }
 }
 
 #scene_canvas {
   pointer-events: none;
+  display: block;
 
   &.disc_hovered {
     pointer-events: all;
     cursor: pointer;
   }
 
+  .dream & {
+    width: 0;
+    opacity: 0;
+
+    display: none;
+  }
+
+  .first_time_dream & {
+    transition: opacity 2s ease 3s, width 0.1s ease 5s;
+
+    .dream & {
+      display: block;
+    }
+  }
+
   box-shadow: 5px 5px 10px #19191f63;
 }
 
+
+:is(#scene_menu, #notes_dialog) *:is(button, a) {
+    font-family: Rodin, sans-serif;
+    font-size: 1.5em;
+    text-align: center;
+    font-weight: 500;
+    padding: 0.2em 2ch;
+
+  border-radius: 40px;
+    text-decoration: none;
+    cursor: pointer;
+
+  color: #44c3f5;
+  border: 2px #44c3f5 inset;
+
+  line-height: normal;
+
+  background: radial-gradient(ellipse 160% 190% at 50% 85%, #0c0c0c, #1a1a1a);
+}
+
+
+dialog {
+  scale: 0;
+  pointer-events: none;
+  &.reading {
+    scale: 1;
+    pointer-events: auto;
+    
+    @starting-style {
+      scale: 0;
+    }
+  }
+
+  padding: 3em;
+
+  font-family: Rodin, sans-serif;
+
+  font-size: 1.125em;
+  font-weight: 500;
+
+  max-width: 1200px;
+
+  & header {
+    text-align: center;
+    font-family: NewRodin, sans-serif;
+    font-size: 1.5em;
+    font-weight: 500;
+
+    & > h1 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    & > p {
+      margin: 0 0 1em 0;
+      font-weight: 600;
+      P + & {
+        font-weight: 400;
+      }
+    }
+
+    margin-bottom: 1.5em;
+  }
+
+  h2 {
+    font-family: NewRodin, sans-serif;
+  }
+
+  .signoff {
+    text-align: end;
+    font-size: 2.5em;
+    font-weight: 400;
+  }
+
+  button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  border-width: 0;
+
+  border-radius: 40px;
+  color: #44c3f5;
+  border: 4px #44c3f5 inset;
+  background: radial-gradient(ellipse 150% 101% at 50% 85%, #0c0c0c, #303030);
+
+  transition: scale 0.2s;
+}
+
+
+#reflections {
+  & p {
+    display: none;
+  }
+
+  &::after {
+    content: "Find the hidden CD in this scene to unlock.";
+    display: block;
+    font-weight: 700;
+    color: yellow;
+  }
+
+  .solved_disc & {
+    & p {
+      display: block;
+    }
+    &::after {
+      content: none;
+      display: none;
+    }
+  }
+}
+
+#dream_art {
+  display: none;
+  width: 0;
+  height: 0;
+  opacity: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  > * {
+    width: 100%;
+  }
+}
+
+.dream {
+  &.first_time_dream #dream_art {
+    display: block;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  #dream_art {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    transition: opacity 5s ease 0.4s, width 0.5s ease, height 0.5s ease;
+  }
+}

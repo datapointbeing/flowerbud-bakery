@@ -1,14 +1,23 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html lang="">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome to Flowerbud Bakery</title>
+  <title>Chocolate Chiptunes</title>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/scene.css">
   <link rel="stylesheet" href="css/music_player.css">
+  <style>
+      @view-transition {
+         navigation: auto;
+      }
+
+      ::view-transition-group(bakery) {
+         animation-duration: 3s;
+      }
+  </style>
 
   <meta name="description" content="">
 
@@ -24,29 +33,79 @@
 
   <!-- <link rel="manifest" href="site.webmanifest"> -->
   <meta name="theme-color" content="#fafafa">
+
+  <script src="js/doorTransition.js"></script>
 </head>
 
-<body>
+<body class="awaiting_start" style="--transition-origin: translate(10%, -35%);">
 
-   <div id="music_player">
+   <div id="prop_bakery"></div>
 
-   </div>
+   <dialog id="notes_dialog" closedby="any">
+      <div>
+         <header>
+            <h1>Chocolate Chiptunes</h1>
+            <p class="subtitle">-- Cookies and milk --</p>
+            <p class="recipient">for PunchDawg</p>
+         </header>
+         <section id="recipe">
+            <h2>Recipe</h2>
+            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.</p>
+         </section>
+         <section id="reflections">
+            <h2>Reflections</h2>
+            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.</p>
+         </section>
+         <div class="signoff">
+            -- point
+         </div>
+      </div>
+      <button id="close_button">Close</button>
+   </dialog>
 
-   <video id="mov_scene" loop muted playsinline crossorigin="anonymous"></video>
-   <video id="mov_scenedisk" loop muted playsinline crossorigin="anonymous"></video>
-   <video id="mov_discmask" loop muted playsinline crossorigin="anonymous"></video>
+   <div id="music_player"></div>
+
+   <video preload="auto" id="mov_scene" class="background_video keep_on_screen_scene_video" loop muted playsinline crossorigin="anonymous"></video>
+   <video preload="auto" id="mov_scenedisc" class="background_video" loop muted playsinline crossorigin="anonymous"></video>
+   <video preload="auto" id="mov_discmask" class="background_video check_for_keep_on_screen" loop muted playsinline crossorigin="anonymous"></video>
 
    <div id="scene_wrap">
       <canvas id="scene_canvas" width="800" height="800"></canvas>
+      <div id="dream_art">
+         <image id="dream_active" src="" class="if_media_playing"/>
+         <image id="dream_still" src="" class="if_media_paused"/>
+      </div>
    </div>
-   <menu>
-      <button id="gif_button">Share GIF</button>
-      <a href=".">Back to Bakery</a>
+   <menu id="scene_menu">
+      <div><button id="gif_button">Share GIF</button></div>
+      <div><button id="notes_button">point's Notes</button></div>
+      <div><a href="./">Back to Bakery</a></div>
    </menu>
 
    <script>
       window.viewingScene = 'I';
+
+      window.playlist = [
+         {
+            title: "The Only One At The Party",
+            credits: {
+               perf: [{name: "SomeWhatGood"}]
+            },
+            onStart: () => toScene()
+         }
+      ];
+
+      window.hiddenSong = {
+         title: "Wee Sports",
+         credits: {
+               perf: [{name: "SomeWhatGood"}],
+               comp: [{name: "Flowerhead"}]
+         },
+         onStart: () => toDream()
+      };
    </script>
+
+   <script src="js/playback.js"></script>
    <script src="js/scene.js"></script>
 
 </body>

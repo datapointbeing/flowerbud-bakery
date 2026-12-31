@@ -1,3 +1,67 @@
+
+@font-face {
+  font-family: NewRodin;
+  src: url(../FOT-NewRodinProL.otf);
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: NewRodin;
+  src: url(../FOT-NewRodinProM.otf);
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: NewRodin;
+  src: url(../FOT-NewRodinProDB.otf);
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: NewRodin;
+  src: url(../FOT-NewRodinProB.otf);
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: NewRodin;
+  src: url(../FOT-NewRodinProEB.otf);
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: Rodin;
+  src: url(../FOT-RodinNTLGProL.otf);
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: Rodin;
+  src: url(../FOT-RodinNTLGProM.otf);
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: Rodin;
+  src: url(../FOT-RodinNTLGProDB.otf);
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: Rodin;
+  src: url(../FOT-RodinNTLGProB.otf);
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: Rodin;
+  src: url(../FOT-RodinNTLGProEB.otf);
+  font-weight: 800;
+}
+
+
+
+
 /*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
 
 /* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */

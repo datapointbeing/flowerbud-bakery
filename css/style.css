@@ -67,6 +67,12 @@
 }
 
 @font-face {
+  font-family: "Frank Ruehl CLM";
+  src: url(../FrankRuehlCLM-Medium.otf);
+  font-weight: 500;
+}
+
+@font-face {
   font-family: "Colonna MT";
   src: url(../COLONNA.TTF);
 }

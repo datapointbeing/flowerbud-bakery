@@ -23,7 +23,7 @@
        id="rect1-5" /><style type="text/css">      
       @font-face {
         font-family: "Frank Ruehl CLM Medium";
-        src: url(./FrankRuehlCLM-Medium.otf);
+        src: url(../FrankRuehlCLM-Medium.otf);
         font-weight: 500;
       }
     </style></defs><g

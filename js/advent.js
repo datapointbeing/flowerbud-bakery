@@ -44,7 +44,6 @@ if(!localStorage.getItem(`flowerbud_begun`)) {
     const keyHandler = e => {
         if(e.key === "a") {
             beginGame();
-            localStorage.setItem(`flowerbud_begun`, true)
         }
     }
 
@@ -55,6 +54,7 @@ if(!localStorage.getItem(`flowerbud_begun`)) {
 
 
     beginGame = () => {
+        localStorage.setItem(`flowerbud_begun`, true);
         document.removeEventListener('keydown', keyHandler);
         modalButton.removeEventListener('click', buttonHandler);
 

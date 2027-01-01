@@ -1,9 +1,26 @@
 
 
-window.addEventListener("pagereveal", e => {
+const tryStartNotes = () => {
+    if(!localStorage.getItem(`flowerbud_seen_${window.viewingScene}`)) {
+        musicPlayer.disabled = true;
+        localStorage.setItem(`flowerbud_seen_${window.viewingScene}`, true);
+        setTimeout(() => {
+            openNotes();
+            window.musicPlayer.disabled = false;
+            document.body.classList.add("ready_to_start");
+        }, 5);
+    }
+    else {
+        document.body.classList.add("ready_to_start");
+    }
+}
+
+
+window.addEventListener("pagereveal", async e => {
     const bakery = document.getElementById("prop_bakery");
     if (!e.viewTransition) {
         bakery.classList.add("within");
+        tryStartNotes();
         return;
     }
 
@@ -173,10 +190,11 @@ window.addEventListener("pagereveal", e => {
 
     document.getElementById(`door_silhouette_${window.viewingScene}`).remove();
 
-    bakery.addEventListener("transitionend", () => bakery.classList.add("within"), {once: true});
-  
-    const params = new URLSearchParams(window.location.search);
-    document.documentElement.style.setProperty("--transition-origin", params.get("transition_origin"));
+    bakery.addEventListener("transitionend", () => {
+        bakery.classList.add("within");
+        tryStartNotes();
+    }, {once: true});
+
 }, {once: true});
 
 

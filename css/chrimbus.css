@@ -224,6 +224,8 @@ body {
   overflow: visible;
   transform-origin: bottom;
   min-width: 0;
+  pointer-events: none;
+  user-select: none;
 }
 
 #scenery_left {
@@ -247,6 +249,7 @@ body {
   right: 50px;
   z-index: 1;
   pointer-events: none;
+  user-select: none;
 }
 
 @media screen and (max-width: 780px) {

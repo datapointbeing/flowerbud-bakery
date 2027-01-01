@@ -169,6 +169,7 @@ const musicPlayerContent = /*html*/`
 		<div id="controls_hint_box">
 			<p id="hint_spacebar">Press SPACE or the play button to start the music.</p>
 			<p id="hint_switcher">Switch between artworks by switching tracks.</p>
+			<p id="hint_mechanic">Pause the art by pausing the music!</p>
 		</div>
 
 `

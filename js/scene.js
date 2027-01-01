@@ -57,6 +57,7 @@ const openNotes = () => {
     }, 2);
     modal.showModal();
 };
+window.openNotes = openNotes;
 
 let closeButtonHandler;
 
@@ -145,8 +146,8 @@ function setupMainView() {
 
         const bite = document.createElement("audio");
         bite.id = "soundbite";
-        bite.src = `./music/${hiddenSong.loc ?? hiddenSong.title}/soundbite.mp3`;
-        found_disc_elem.appendChild(bite);
+        bite.src = `./music/${hiddenSong.loc ?? hiddenSong.title}/soundbite.wav`;
+        document.body.appendChild(bite);
 
         let mousePos = {x:-1, y:-1};
         let canvRect = {l:0, t:0, sX:0, sY:0};
@@ -229,7 +230,7 @@ function setupMainView() {
             main_canvas.removeEventListener("click", clickHandler);
             window.removeEventListener("resize", resizeHandler);
             document.removeEventListener("mousemove", moveHandler);
-
+            
             const found_disc_img = document.createElement("img");
             found_disc_img.src = `./scenes/${sceneNo}/founddisc.gif`;
             found_disc_img.onload = () => found_disc_img.style.setProperty('width', pcent_formatter.format(found_disc_img.naturalWidth/800));
@@ -272,9 +273,17 @@ function setupMainView() {
         mask_mov?.pause();
         disc_mov?.pause();
 
+        // TODO handle non-equal lengths
         scene_mov.currentTime = mainLoopData.mov.currentTime;
         if(mask_mov) mask_mov.currentTime = mainLoopData.mov.currentTime;
         if(disc_mov) disc_mov.currentTime = mainLoopData.mov.currentTime;
+
+
+        if(window.mechanicNotifActive) {
+            window.mechanicNotifActive = false;
+            document.body.classList.remove("indicate_how_to_pause");
+            localStorage.setItem(`flowerbud_has_paused_scene`, true);
+        }
     });
 
 
@@ -290,6 +299,11 @@ function setupMainView() {
 
         document.body.classList.remove("ready_to_start");
         document.body.classList.remove("awaiting_start");
+
+        if(!viewingDream && !localStorage.getItem(`flowerbud_has_paused_scene`)) {
+            window.mechanicNotifActive = true;
+            document.body.classList.add("indicate_how_to_pause");
+        }
 
         if(discPreviouslyFound && !window.switchNotifActive && !localStorage.getItem(`flowerbud_has_rewatched_dream`)) {
             window.switchNotifActive = true;
@@ -321,17 +335,9 @@ window.toDream = () => {
 
 musicPlayer.setTrack(window.playlist[0]);
 
-document.getElementById('scene_wrap').addEventListener("click", () => musicPlayer.play(), {once: true});
-
-if(!localStorage.getItem(`flowerbud_seen_${sceneNo}`)) {
+if(!localStorage.getItem(`flowerbud_seen_${window.viewingScene}`)) {
     musicPlayer.disabled = true;
-    localStorage.setItem(`flowerbud_seen_${sceneNo}`, true);
-    setTimeout(() => {
-        openNotes();
-        musicPlayer.disabled = false;
-        document.body.classList.add("ready_to_start");
-    }, 1500);
 }
-else {
-    document.body.classList.add("ready_to_start");
-}
+
+document.getElementById('scene_wrap').addEventListener("click", () => { if(!musicPlayer.getHasBegun()) musicPlayer.play() }, {once: true});
+

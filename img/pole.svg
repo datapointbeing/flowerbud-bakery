@@ -20,7 +20,13 @@
        y="423.98975"
        width="376.80652"
        height="31.482254"
-       id="rect1-5" /></defs><g
+       id="rect1-5" /><style type="text/css">      
+      @font-face {
+        font-family: "Frank Ruehl CLM Medium";
+        src: url(./FrankRuehlCLM-Medium.otf);
+        font-weight: 500;
+      }
+    </style></defs><g
      id="layer4"
      transform="translate(-27.694981,-123.18238)"><g
        id="g13"

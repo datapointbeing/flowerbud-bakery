@@ -2,10 +2,10 @@
 
 const unlockedDoors = ['I'];
 
-const flags = ["abomination", "carrotcake", "david", "durr", "fella", "hands", "jay", "mcbones", "romance", "somewhatbad", "somewhatsynergy", "stilettocreature", "turkey", "unc"];
+const flags = ["abomination", "carrotcake", "david", "durr", "fella", "hands", "jay", "mcbones", "romance", "somewhatbad", "somewhatsynergy", "stilettocreature", "turkey", "unc", "newyear"];
 
 
-const useFlag = flags[Math.floor(Math.random() * flags.length)];
+const useFlag = flags[flags.length-1]; //Math.floor(Math.random() * flags.length)];
 
 document.getElementById("flag").setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `/img/flags/flag_${useFlag}.gif`);
 document.getElementById("flag_still").setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `/img/flags/flag_${useFlag}.png`);
@@ -58,6 +58,8 @@ if(!localStorage.getItem(`flowerbud_begun`)) {
         document.removeEventListener('keydown', keyHandler);
         modalButton.removeEventListener('click', buttonHandler);
 
+        document.getElementById("startup_jingle").play();
+
         let transitionHandler;
         transitionHandler = (e) => {
             if (e.target === modal && e.propertyName === 'opacity') {
@@ -77,7 +79,7 @@ else {
 			window.spaceNotifActive = true;
             document.body.classList.add("indicate_starting_press");
         }
-    }, 8000);
+    }, 5000);
 }
 
 

@@ -60,6 +60,30 @@
 }
 
 
+@font-face {
+  font-family: "Frank Ruehl CLM Medium";
+  src: url(../FrankRuehlCLM-Medium.otf);
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Colonna MT";
+  src: url(../COLONNA.TTF);
+}
+
+@font-face {
+  font-family: "Ravie";
+  src: url(../Ravie.TTF);
+}
+
+@font-face {
+  font-family: "Playbill";
+  src: url(../PLAYBILL.TTF);
+}
+
+
+
+
 
 
 /*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */

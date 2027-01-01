@@ -7,8 +7,8 @@ const flags = ["abomination", "carrotcake", "david", "durr", "fella", "hands", "
 
 const useFlag = flags[flags.length-1]; //Math.floor(Math.random() * flags.length)];
 
-document.getElementById("flag").setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `/img/flags/flag_${useFlag}.gif`);
-document.getElementById("flag_still").setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `/img/flags/flag_${useFlag}.png`);
+document.getElementById("flag").setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `./img/flags/flag_${useFlag}.gif`);
+document.getElementById("flag_still").setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `./img/flags/flag_${useFlag}.png`);
 
 
 for(door_num of unlockedDoors) {

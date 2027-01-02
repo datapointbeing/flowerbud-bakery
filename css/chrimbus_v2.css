@@ -4,8 +4,10 @@ h1, h2, h3 {
 }
 
 :root {
+  --sky-color: #0d5381;
   --sky-gradient: linear-gradient(#0d5381, #65bfcf);
-  /*background: linear-gradient(#0c0641, #656dcf);*/
+  /* --sky-gradient: linear-gradient(#716391, #f58a59);*/
+  /* --sky-gradient: linear-gradient(#062b41, #5158a5);*/
 }
 
 
@@ -237,7 +239,7 @@ body {
 
 #sky_upper {
   flex: 1;
-  background-color: #0d5381;
+  background-color: var(--sky-color);
   /*background-color: #0c0641;*/
   min-height: 9rem;
   overflow: visible;

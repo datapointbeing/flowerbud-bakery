@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chocolate Chiptunes</title>
+  <title>I: Chocolate Chiptunes</title>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/scene.css">
@@ -37,7 +37,7 @@
   <script src="js/doorTransition.js"></script>
 </head>
 
-<body class="awaiting_start" style="--transition-origin: translate(10%, -35%);">
+<body class="awaiting_start" style="--transition-origin: translate(10%, -35%); --scene-gradient: linear-gradient(#0B025C75, #658FCF73)">
 
    <div id="prop_bakery"></div>
 
@@ -92,7 +92,8 @@
          {
             title: "The Only One At The Party",
             credits: {
-               perf: [{name: "SomeWhatGood"}]
+               perf: [{name: "SomeWhatGood"}],
+               comp: [{name: "Flowerhead"}]
             },
             onStart: () => toScene()
          }

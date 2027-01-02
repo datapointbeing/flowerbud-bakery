@@ -1,8 +1,38 @@
 
 
-const unlockedDoors = ['I'];
+const unlockedDoors = ['I', 'II'];
 
 const flags = ["abomination", "carrotcake", "david", "durr", "fella", "hands", "jay", "mcbones", "romance", "somewhatbad", "somewhatsynergy", "stilettocreature", "turkey", "unc", "newyear"];
+
+const dayIndex = 2;
+let dayRatio = (dayIndex-1) / 11;
+
+
+
+function lerpHex(startHex, endHex, amount) {
+    const start = parseInt(startHex.slice(1), 16);
+    const end = parseInt(endHex.slice(1), 16);
+    const mix = (shift) => Math.round(((start >> shift) & 255) + (((end >> shift) & 255) - ((start >> shift) & 255)) * amount);
+    return `#${((1 << 24) + (mix(16) << 16) + (mix(8) << 8) + mix(0)).toString(16).slice(1)}`;
+}
+
+let bottomSkyColor;
+let topSkyColor;
+
+if(dayRatio > 0.5) {
+    dayRatio = (dayRatio-0.5)*2;
+    bottomSkyColor = lerpHex("#f58a59", "#134d74", dayRatio);
+    topSkyColor = lerpHex("#5158a5", "#031d2c", dayRatio);
+}
+else {
+    dayRatio = dayRatio*2;
+    bottomSkyColor = lerpHex("#65bfcf", "#f58a59", dayRatio);
+    topSkyColor = lerpHex("#0d5381", "#5158a5", dayRatio);
+}
+
+document.documentElement.style.setProperty('--sky-color', topSkyColor);
+document.documentElement.style.setProperty('--sky-gradient', `linear-gradient(${topSkyColor}, ${bottomSkyColor})`);
+
 
 
 const useFlag = flags[flags.length-1]; //Math.floor(Math.random() * flags.length)];

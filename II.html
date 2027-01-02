@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>II: An Unlikely Rink</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/music_player.css">
+  <style>
+      @view-transition {
+         navigation: auto;
+      }
+
+      ::view-transition-group(bakery) {
+         animation-duration: 3s;
+      }
+  </style>
+
+  <meta name="description" content="">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- <link rel="icon" href="/icon.svg" type="image/svg+xml"> -->
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <!-- <link rel="manifest" href="site.webmanifest"> -->
+  <meta name="theme-color" content="#fafafa">
+
+  <script src="js/doorTransition.js"></script>
+</head>
+
+<body class="awaiting_start" style="--transition-origin: translate(8%, -23%); --scene-gradient: linear-gradient(#5C1F0275, #CFB16573);">
+
+   <div id="prop_bakery"></div>
+
+   <dialog id="notes_dialog" closedby="any">
+      <div>
+         <header>
+            <h1><span>II:</span> An Unlikely Rink</h1>
+            <p class="subtitle">-- Orange crème brûlée --</p>
+            <p class="recipient">for Panduka<span>◇</span>1/1/2027</p>
+         </header>
+         <section id="recipe">
+            <h2>Recipe</h2>
+            <p>Originally plan on just modeling a chocolate-dipped-orange duck cookie chilling, but then fall in love with two cute little fellas and decide to add them. Find a great YouTube tutorial on modeling and shading the crust of a crème brûlée, then another by a child from like a decade ago on making a realistic pudding material. Adapt a rocket thruster tutorial to make a blowtorch flame.</p>
+            <p>Fail to find a free asset of an orange online, so make a lime really big, paint it orange, and apply depth of field so nobody notices. Hope the flavor isn't affected. Commit doubly to the bit by taking a boolean slice out of that really big lime, creating a candied-orange material through experimentation, and then coating it with chocolate and salt particles. (This for some insane reason causes an endless rain of white spheres under the table that you can't make stop. Luckily nobody can see them.)</p>
+         </section>
+         <section id="reflections">
+            <h2>Reflections</h2>
+            <p>I'm quite proud of how these guys turned out. The original intent was to have the fellas look like fondant sculptures (complete with little wire antennae on Big Fella) but the displacement effect also gives them a holiday stop-motion type vibe that I'm really happy with. Chocolate and orange are great together, and the whole time I was making this I was thinking about those foil-wrapped orange-shaped chocolates that you're legally required to bang against the table after opening.</p>
+            <p>This is probably the second most complicated scene I'll be doing in this advent calendar; working on the only one that might top it at the time of writing.</p>
+            <p>My dad makes a great crème brûlée. Like, in real life. I can only make a good one digitally.</p>
+         </section>
+         <div class="signoff">
+            -- point
+         </div>
+      </div>
+      <button id="close_button">Close</button>
+   </dialog>
+
+   <div id="music_player"></div>
+
+   <video preload="auto" id="mov_scene" class="background_video keep_on_screen_scene_video" loop muted playsinline crossorigin="anonymous"></video>
+   <video preload="auto" id="mov_scenedisc" class="background_video" loop muted playsinline crossorigin="anonymous"></video>
+   <video preload="auto" id="mov_discmask" class="background_video check_for_keep_on_screen" loop muted playsinline crossorigin="anonymous"></video>
+
+   <div id="scene_wrap">
+      <canvas id="scene_canvas" width="800" height="800"></canvas>
+      <div id="dream_art">
+         <image id="dream_active" src="" class="if_media_playing"/>
+         <image id="dream_still" src="" class="if_media_paused"/>
+      </div>
+   </div>
+   <menu id="scene_menu">
+      <div><button id="gif_button">Share GIF</button></div>
+      <div><button id="notes_button">point's Notes</button></div>
+      <div><a href="./">Back to Bakery</a></div>
+   </menu>
+
+   <script>
+      window.viewingScene = 'II';
+
+      window.playlist = [
+         {
+            title: "River Dance",
+            credits: {
+               perf: [{name: "SomeWhatGood"}],
+               comp: [{name: "Flowerhead"}]
+            },
+            onStart: () => toScene()
+         }
+      ];
+
+      window.hiddenSong = {
+         title: "Yo",
+         credits: {
+               perf: [{name: "SomeWhatGood"}],
+               comp: [{name: "Flowerhead"}]
+         },
+         onStart: () => toDream()
+      };
+   </script>
+
+   <script src="js/playback.js"></script>
+   <script src="js/scene.js"></script>
+
+</body>
+
+</html>
